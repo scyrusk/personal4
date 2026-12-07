@@ -187,10 +187,11 @@ a:hover { color: var(--green-dark); }
 .honors-row dd { margin: 0; }
 .honors-row .link-row { min-height: 24px; }
 .honors-detail { margin-top: 2px; color: var(--text-muted); font-size: 14px; line-height: 1.4; }
-.logo-list { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; }
+.logo-list { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .logo-list li { display: flex; }
 .logo-list a { display: flex; border-radius: 2px; }
 .logo { display: block; width: auto; }
+.logo-more { color: var(--text-muted); font-size: 15px; }
 
 /* ─── RECRUITING ─────────────────────────────────────────── */
 .section-recruiting { background: var(--green-wash); }
