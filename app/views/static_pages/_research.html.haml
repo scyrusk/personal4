@@ -1,0 +1,24 @@
+.section#research-directions
+  .container
+    %h2.section-title Research directions
+    %p.section-intro= "#{%w[Zero One Two Three Four Five Six Seven Eight Nine Ten][@directions.length] || @directions.length} threads of my lab’s work."
+    .directions
+      - @directions.each do |direction|
+        .direction{id: "direction-#{direction[:slug]}"}
+          %h3.direction-title= direction[:title]
+          %p.direction-summary= direction[:summary]
+          - if direction[:papers].any?
+            %ul.direction-papers
+              - direction[:papers].each do |paper|
+                %li.direction-paper
+                  %a{href: "/publications##{paper[:anchor]}", data: { paper_link: paper[:anchor] }}= "#{paper[:link]} →"
+                  %p.direction-paper-meta= [paper[:year], paper[:note]].compact.join(" · ")
+      .direction.recognition#recognition
+        %h3.direction-title Recognition
+        - if @recognition[:awarded] > 0
+          %p.recognition-lead= "#{@recognition[:awarded]} of my papers have won awards, including:"
+          %ul.recognition-list
+            - @recognition[:rows].each do |row|
+              %li= row[:text]
+          %a.link-strong.link-row{href: "/publications?award=1", data: { award_link: true }}= "See all #{@recognition[:awarded]} award-winning papers →"
+        %p.recognition-press= "In the press: #{SiteContent::PRESS.to_sentence(last_word_connector: ', ', two_words_connector: ', ')}"

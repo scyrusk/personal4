@@ -1,4 +1,5 @@
 class PapersController < ApplicationController
+  layout "admin", only: [:new, :edit]
   before_action :set_paper, only: [:edit, :update, :serve, :destroy]
   before_action :authenticate, :except => [:index, :serve]
 

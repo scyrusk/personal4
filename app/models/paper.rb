@@ -149,6 +149,70 @@ class Paper < ActiveRecord::Base
     candidates.presence&.join(", ")
   end
 
+  # "ACM Conference on Human Factors In Computing Systems (CHI)" splits into
+  # ["CHI", "ACM Conference on Human Factors In Computing Systems"]. A venue
+  # without a trailing abbreviation is all long form.
+  def venue_parts
+    name = venue.to_s.strip
+    match = name.match(/\A(.*?)\s*\(([^()]+)\)\z/)
+    match ? [match[2].strip, match[1].strip] : [nil, name.presence]
+  end
+
+  # PaperCatalog assigns a de-duplicated anchor to the papers it loads
+  attr_writer :anchor
+
+  def anchor
+    @anchor ||= base_anchor
+  end
+
+  # Stable in-page anchor for the paper's card, e.g. "privy-chi-2026": the
+  # title up to its first colon, question mark or exclamation mark (at most four
+  # words), then the venue abbreviation and year.
+  def base_anchor
+    short = title.to_s.split(/[:?!]/).first.to_s
+    words = short.unicode_normalize(:nfkd).downcase.gsub(/[^a-z0-9\s-]/, "").split(/[\s-]+/).reject(&:empty?)
+    [*words.first(4), venue_parts.first&.downcase&.gsub(/[^a-z0-9]+/, "-"), year].compact.join("-")
+  end
+
+  # Authors in byline order with the site owner inserted at self_order.
+  def byline
+    names = authors.map { |a| { name: a.name } }
+    names.insert([[self_order.to_i - 1, 0].max, names.length].min, { name: "Sauvik Das", self: true })
+    names
+  end
+
+  # Everything the publications list renders, searches and cites.
+  def list_props
+    short, long = venue_parts
+    {
+      id: id,
+      anchor: anchor,
+      title: title,
+      authors: byline,
+      awards: awards.map { |a| { body: a.label } },
+      venue: venue.to_s.strip.presence,
+      venueShort: short,
+      venueLong: long,
+      year: year,
+      status: status,
+      downloads: downloads.to_i,
+      summary: summary.to_s.strip.presence,
+      tags: tags,
+      pdfUrl: pdf.present? ? "/papers/#{id}/serve" : nil,
+      publisherUrl: doi.present? ? "https://doi.org/#{doi}" : html_paper_url.presence,
+      publisherIsDoi: doi.present?,
+      arxiv_url: arxiv_url,
+      arxiv_id: arxiv_id,
+      doi: doi.presence,
+      bibtex: bibtex.presence,
+      thumbnail: thumbnail_url,
+      thumbnailSrcset: thumbnail_srcset,
+      slidesUrl: html_slides_url.presence || slides_url,
+      videoUrl: video_url.presence,
+      talkUrl: presentation_url.presence
+    }
+  end
+
   def as_json(options)
     pauthors = self.authors.map { |a| a.as_json(options) }
     pauthors.insert(self.self_order.to_i - 1, { id: 0, name: "Sauvik Das", self: true }) unless (options && options[:form])

@@ -1,0 +1,37 @@
+-# Publications as plain links. Works without JavaScript; filtered on the server
+-# by PaperCatalog#filter with the same parameters as the interactive list.
+- papers = local_assigns.fetch(:papers)
+- filters = local_assigns.fetch(:filters)
+%form.plain-search{action: publications_plain_path, method: "get", role: "search"}
+  %label.field-label{for: "plain-q"} Search publications
+  .plain-search-row
+    %input.input#plain-q{type: "search", name: "q", value: params[:q], placeholder: "Title, author, topic or year"}
+    %button.btn{type: "submit"} Search
+%p.results-bar
+  %span.results-count= "#{papers.length} #{'paper'.pluralize(papers.length)}"
+  - if filters.any?
+    %span
+      = "Filtered: #{filters.join(' · ')}."
+      = link_to "Show all papers", publications_plain_path
+%ol.plain-list
+  - papers.each do |paper|
+    - short, long = paper.venue_parts
+    %li{id: paper.anchor}
+      %h3.paper-title= paper.title
+      %p.paper-authors= paper.byline.map { |a| a[:name] }.join(", ")
+      %p.paper-venue
+        = [[short, paper.year].compact.join(" "), long].compact.join(" · ")
+        - unless paper.published?
+          = " · #{paper.status_label}"
+        - if paper.awards.any?
+          = " · #{paper.awards.map(&:label).join(', ')}"
+      %p.plain-links
+        - if paper.pdf.present?
+          = link_to "PDF ↗", "/papers/#{paper.id}/serve", target: "_blank", rel: "noopener"
+        - if paper.doi.present?
+          = link_to "Publisher page (DOI) ↗", "https://doi.org/#{paper.doi}", target: "_blank", rel: "noopener"
+        - elsif paper.html_paper_url.present?
+          = link_to "Publisher page ↗", paper.html_paper_url, target: "_blank", rel: "noopener"
+        - if paper.arxiv_url.present?
+          = link_to "arXiv version ↗", paper.arxiv_url, target: "_blank", rel: "noopener"
+        = link_to "Search Google Scholar ↗", "https://scholar.google.com/scholar?q=#{ERB::Util.url_encode("\"#{paper.title}\"")}", target: "_blank", rel: "noopener"
