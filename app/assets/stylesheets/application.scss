@@ -314,10 +314,13 @@ a:hover { color: var(--green-dark); }
 .year-heading, .group-heading { padding: 24px 0 4px; font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--text-mid); }
 
 .paper { position: relative; border-bottom: 1px solid var(--border); scroll-margin-top: calc(var(--header-h) + 16px); }
+/* Each card's flip (perspective) is its own stacking context, so the card
+   with an open menu is lifted above the cards after it */
+.paper.has-menu { z-index: 20; }
 .paper-flip { display: grid; }
 .paper-face { grid-area: 1 / 1; min-width: 0; }
 .paper-front { display: flex; gap: 20px; padding: 20px 0; }
-.paper-thumb { flex: none; width: 112px; height: 84px; border: 1px solid var(--border); border-radius: 4px; object-fit: cover; background: var(--card); }
+.paper-thumb { flex: none; width: 150px; height: 150px; border: 1px solid var(--border); border-radius: 4px; object-fit: cover; background: var(--card); }
 .paper-thumb-empty { display: block; }
 .paper-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .paper-title { font-size: 18px; line-height: 1.35; }
