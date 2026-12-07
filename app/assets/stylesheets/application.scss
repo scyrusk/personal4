@@ -145,7 +145,6 @@ a:hover { color: var(--green-dark); }
 /* ─── SECTIONS ───────────────────────────────────────────── */
 .section { padding: 56px 0; border-top: 1px solid var(--border); }
 .section-title { font-size: 30px; line-height: 1.3; }
-.section-intro { margin-top: 8px; color: var(--text-mid); }
 .subhead { font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--text-mid); line-height: 1.4; }
 
 /* ─── HERO ───────────────────────────────────────────────── */
@@ -182,11 +181,16 @@ a:hover { color: var(--green-dark); }
 .direction-paper a:hover { text-decoration: underline; }
 .direction-paper-meta { color: var(--text-muted); font-size: 14px; line-height: 1.4; }
 
-.recognition-lead { margin-top: 10px; }
-.recognition-list { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
-.recognition-list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.4; }
-.recognition .link-row { margin-top: 0; }
-.recognition-press { color: var(--text-mid); }
+.honors-list { margin-top: 24px; }
+.honors-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: 24px; align-items: center; padding: 16px 0; border-top: 1px solid var(--border); }
+.honors-row dt { color: var(--text-mid); font-weight: 600; }
+.honors-row dd { margin: 0; }
+.honors-row .link-row { min-height: 24px; }
+.honors-detail { margin-top: 2px; color: var(--text-muted); font-size: 14px; line-height: 1.4; }
+.logo-list { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; }
+.logo-list li { display: flex; }
+.logo-list a { display: flex; border-radius: 2px; }
+.logo { display: block; width: auto; }
 
 /* ─── RECRUITING ─────────────────────────────────────────── */
 .section-recruiting { background: var(--green-wash); }
@@ -314,10 +318,13 @@ a:hover { color: var(--green-dark); }
 .year-heading, .group-heading { padding: 24px 0 4px; font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--text-mid); }
 
 .paper { position: relative; border-bottom: 1px solid var(--border); scroll-margin-top: calc(var(--header-h) + 16px); }
+/* Each card's flip (perspective) is its own stacking context, so the card
+   with an open menu is lifted above the cards after it */
+.paper.has-menu { z-index: 20; }
 .paper-flip { display: grid; }
 .paper-face { grid-area: 1 / 1; min-width: 0; }
 .paper-front { display: flex; gap: 20px; padding: 20px 0; }
-.paper-thumb { flex: none; width: 112px; height: 84px; border: 1px solid var(--border); border-radius: 4px; object-fit: cover; background: var(--card); }
+.paper-thumb { flex: none; width: 150px; height: 150px; border: 1px solid var(--border); border-radius: 4px; object-fit: cover; background: var(--card); }
 .paper-thumb-empty { display: block; }
 .paper-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .paper-title { font-size: 18px; line-height: 1.35; }
@@ -456,7 +463,6 @@ a:hover { color: var(--green-dark); }
 
   .section { padding: 32px 0; }
   .section-title { font-size: 24px; line-height: 1.25; }
-  .section-intro { margin-top: 6px; }
 
   .hero { padding: 24px 0 32px; }
   .hero .container { display: block; }
@@ -480,6 +486,13 @@ a:hover { color: var(--green-dark); }
   .direction-summary { margin-top: 6px; line-height: 1.5; }
   .direction-paper { padding: 4px 0; min-height: 58px; }
   .direction-paper a { display: inline-block; padding: 4px 0 2px; }
+  .honors-list { margin-top: 6px; }
+  .honors-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  /* The section rule sits just above; a second rule under the heading reads as a double line */
+  .direction:first-child, .honors-row:first-child { border-top: 0; padding-top: 8px; }
+  .logo-list { gap: 8px 32px; }
+  .logo-list li, .logo-list a { min-height: 44px; align-items: center; }
+  .honors-row .link-row { min-height: 44px; }
 
   .recruiting-cols { flex-direction: column; gap: 16px; margin-top: 16px; }
   .recruiting-main { gap: 16px; }

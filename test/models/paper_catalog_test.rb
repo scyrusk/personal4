@@ -44,11 +44,9 @@ class PaperCatalogTest < ActiveSupport::TestCase
     assert_equal [@ai, @privacy, @social], papers
   end
 
-  test "recognition counts awarded papers and each standard award with its years" do
-    assert_equal({ awarded: 2, rows: [
-      { text: '1 best paper award · 2013' },
-      { text: '1 best paper honorable mention · 2025' }
-    ] }, @catalog.recognition)
+  test "recognition counts awarded papers and each standard award" do
+    assert_equal({ awarded: 2, rows: ['1 best paper award', '1 best paper honorable mention'] },
+                 @catalog.recognition)
   end
 
   test "papers that would share an anchor get distinct ones, the oldest keeping the plain one" do

@@ -58,16 +58,13 @@ class PaperCatalog
     { kind: :honorable, one: "best paper honorable mention", many: "best paper honorable mentions" }
   ].freeze
 
-  # Counts for the Recognition block: every awarded paper, then the standard
-  # best-paper awards with their years ("2 best paper awards · 2013, 2024").
+  # Counts for Selected honors: every awarded paper, then how many of the
+  # standard best-paper awards it includes ("2 best paper awards").
   def recognition
     awarded = papers.select { |p| p.awards.any? }
     rows = RECOGNITION_ROWS.filter_map do |row|
-      years = awarded.flat_map { |p| p.awards.select { |a| a.kind == row[:kind] }.map { p.year } }.sort
-      next if years.empty?
-
-      span = years.length > 2 ? "#{years.first}–#{years.last}" : years.uniq.join(", ")
-      { text: "#{years.length} #{years.length == 1 ? row[:one] : row[:many]} · #{span}" }
+      count = awarded.sum { |p| p.awards.count { |a| a.kind == row[:kind] } }
+      "#{count} #{count == 1 ? row[:one] : row[:many]}" if count.positive?
     end
     { awarded: awarded.length, rows: rows }
   end

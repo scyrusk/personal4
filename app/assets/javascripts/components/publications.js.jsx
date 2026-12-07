@@ -438,11 +438,11 @@ class PaperItem extends React.Component {
 
     return (
       <article id={paper.anchor} aria-labelledby={'paper-' + paper.id + '-title'} onKeyDown={this.onKeyDown}
-        className={'paper' + (flipped ? ' is-flipped' : '') + (this.props.highlighted ? ' is-highlighted' : '')}>
+        className={'paper' + (flipped ? ' is-flipped' : '') + (this.state.menu && !this.props.phone ? ' has-menu' : '') + (this.props.highlighted ? ' is-highlighted' : '')}>
         <div className="paper-flip">
           <div className="paper-face paper-front" {...hiddenFront}>
             {paper.thumbnail
-              ? <img className="paper-thumb" src={paper.thumbnail} srcSet={paper.thumbnailSrcset || undefined} sizes="112px" alt="" loading="lazy" decoding="async" width="112" height="84" />
+              ? <img className="paper-thumb" src={paper.thumbnail} srcSet={paper.thumbnailSrcset || undefined} sizes="150px" alt="" loading="lazy" decoding="async" width="150" height="150" />
               : <span className="paper-thumb paper-thumb-empty" aria-hidden="true"></span>}
             <div className="paper-body">
               {badges.length > 0 && (
