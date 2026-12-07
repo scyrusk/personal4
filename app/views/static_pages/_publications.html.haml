@@ -1,0 +1,6 @@
+%section.section.section-publications#publications
+  .container
+    %h2.pubs-title Publications
+    = react_component("Publications", @publications_props)
+    %noscript
+      = render "static_pages/plain_list", papers: @noscript_papers, filters: @noscript_filters

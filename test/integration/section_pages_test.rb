@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'minitest/mock'
 
 # SF-02/SF-13: crawlable section URLs serve the full continuous page with
 # per-section canonical/title/meta; year URLs redirect to filtered views.
@@ -70,6 +71,16 @@ class SectionPagesTest < ActionDispatch::IntegrationTest
     assert_match(/Privacy collective action/, response.body)
   end
 
+  test "Bill Watson is listed as the newest current student, linking to LinkedIn" do
+    get "/students"
+    assert_response :success
+    current = css_select("#students .students-group").first
+    bill = css_select(current, "li.person").last
+    assert_select bill, "a[href='https://www.linkedin.com/in/nextbillyonair/']", text: /Bill Watson/
+    assert_select bill, ".person-topic", text: "Privacy-respecting agents"
+    assert_select bill, "img[src*='people/bw']"
+  end
+
   test "recruiting keeps actionable next steps beside the status (SF-01)" do
     get "/recruiting"
     assert_response :success
@@ -78,40 +89,91 @@ class SectionPagesTest < ActionDispatch::IntegrationTest
     assert_match(%r{hcii\.cmu\.edu/academics/phd-hci}, response.body)
   end
 
-  test "recruiting CTAs have a hidden collaborator set for the intent toggle" do
+  test "recruiting status is stated once, in the hero callout, and students apply via HCII" do
     get "/recruiting"
     assert_response :success
-    assert_select "#intentStudentCtas:not([hidden])" do
-      assert_select "a", text: "Apply via HCII"
-      assert_select "a", text: "Watch advice for applicants"
+    assert_select ".status-callout", 1
+    assert_select ".status-callout .status-line", text: /\ARecruiting Ph\.D\. students for the 2026–27 cycle\z/
+    assert_select ".status-callout a[href='/recruiting']", text: "How to apply\u00A0→"
+    assert_no_match(/Not recruiting|do not plan on accepting/, response.body)
+    assert_select "#recruiting .steps a[href^='mailto:']", false, "the student path should not invite email"
+  end
+
+  test "a closed cycle says so and still points students to HCII" do
+    SiteContent.stub(:recruiting, { open: false, cycle: "2027–28", updated: "May 2027" }) do
+      get "/recruiting"
     end
-    assert_select "#intentCollabCtas[hidden]" do
-      assert_select "a[href='mailto:sauvik@cmu.edu?subject=Collaboration']", text: "Email me about collaborating"
-      assert_select "a#seeDirectionsLink[href='/about#research-directions']", text: "See research directions"
+    assert_response :success
+    assert_select ".status-callout.is-closed .status-line", text: /\ANot recruiting Ph\.D\. students for the 2027–28 cycle\z/
+    assert_select ".status-callout a", text: "Applying to HCII\u00A0→"
+    assert_select "#recruiting .recruiting-lead", text: /I’m not taking new Ph\.D\. students in the 2027–28 cycle/
+    assert_select "#recruiting .step-title", text: "List the HCII faculty you’d like to work with"
+  end
+
+  test "the apply link opens the HCII admissions page in a new tab (fuguUX SF-01)" do
+    get "/recruiting"
+    assert_response :success
+    admissions = "https://www.hcii.cmu.edu/academics/phd-hci/admissions"
+    assert_select "#recruiting a[href='#{admissions}'][target='_blank']", text: /Apply via HCII/ do |links|
+      assert_match(/opens HCII site in a new tab/, links.first["aria-label"])
     end
   end
 
-  test "every research-directions prompt targets the labeled directions heading (fuguUX SF-01)" do
+  test "collaborators get the email address with a Copy button, apart from the student steps" do
     get "/recruiting"
+    assert_select "#recruiting .collab a[href='mailto:sauvik@cmu.edu']", text: "sauvik@cmu.edu"
+    assert_select "#recruiting .collab button.copy-btn[data-copy='sauvik@cmu.edu'][aria-label='Copy email address']"
+    assert_select "#recruiting .collab [role='status'][data-copy-status]"
+  end
+
+  test "research directions sit under a labeled heading and link to paper cards (fuguUX SF-01)" do
+    get "/about"
     assert_response :success
     assert_select "#research-directions h2", text: "Research directions"
-    assert_select "#research-directions a#directionsBackLink[href='/recruiting'][hidden]"
-    assert_select "#intentCollabPanel a.js-see-directions[href='/about#research-directions']", text: "See research directions"
-    assert_select "#intentCollabCtas a.js-see-directions[href='/about#research-directions']", text: "See research directions"
     assert_no_match(/Skim the research directions/, response.body)
+    assert_select "#research-directions .direction[id^='direction-']", SiteContent::RESEARCH_DIRECTIONS.length
   end
 
-  test "footer exposes section sitemap and shareable publication views (SF-13/SF-14)" do
+  test "the header nav and the phone tab bar link every section" do
     get root_url
     assert_response :success
-    assert_match(%r{/publications\?tag=award-winning}, response.body)
-    assert_match(%r{/publications\?sort=downloads}, response.body)
-    SECTIONS.each { |s| assert_match(%r{site-footer-row[^>]*href='/#{s}'}, response.body) }
+    SECTIONS.each do |s|
+      assert_select ".site-nav a[href='/#{s}'][data-section='#{s}']"
+      assert_select ".tab-bar a[href='/#{s}'][data-section='#{s}']"
+    end
+    assert_select "footer.site-footer a", text: "Bluesky"
   end
 
   test "cv download analytics attribute survives the redesign" do
     get root_url
     assert_response :success
-    assert_match(/data-analytics-event='cv_download'/, response.body)
+    assert_select "#about a[data-analytics-event='cv_download']", text: /CV/
+  end
+
+  test "the plain list serves every paper as links without JavaScript, filtered on the server" do
+    get "/publications/plain", params: { q: "nothing-matches-this" }
+    assert_response :success
+    assert_select "h1", "Publications"
+    assert_select "label[for='plain-q']", "Search publications"
+    assert_select ".results-count", "0 papers"
+    assert_select ".results-bar", text: /Filtered: “nothing-matches-this”\./
+    assert_select "header .site-nav a[aria-current]", false
+  end
+
+  test "a student's papers link is separate from their website link" do
+    paper = Paper.create!(title: 'Shared Paper', venue: 'CHI', year: 2025, self_order: 2)
+    paper.authors = [Author.create!(name: 'Isadora Krsek')]
+    get "/students"
+    assert_select "li.person", text: /Isadora Krsek/ do
+      assert_select "a.person-name[href='https://www.isadorakrsek.com/']"
+      assert_select "a.person-papers[href='/publications?author=isadora-krsek'][data-author-link='isadora-krsek']", text: "Read Isadora’s papers\u00a0→"
+    end
+    assert_select "li.person", text: /Hank/ do
+      assert_select "a.person-papers", false, "Hank has no papers in this test database"
+    end
+    assert_equal "Hank", SiteContent.short_name("Hao-Ping (Hank) Lee")
+    assert_select "li.person", text: /Bill Watson/ do
+      assert_select "a.person-papers", false, "no link for a student without papers yet"
+    end
   end
 end

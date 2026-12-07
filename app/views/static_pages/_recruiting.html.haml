@@ -1,0 +1,45 @@
+- open = @recruiting[:open]
+%section.section.section-recruiting#recruiting
+  .container
+    %h2.section-title Prospective Ph.D. students
+    .recruiting-cols
+      .recruiting-main
+        %p.recruiting-lead
+          - if open
+            = "As of #{@recruiting[:updated]}, I may take on a new Ph.D. student in the #{@recruiting[:cycle]} cycle. Here’s how to apply."
+          - else
+            = "As of #{@recruiting[:updated]}, I’m not taking new Ph.D. students in the #{@recruiting[:cycle]} cycle. You can still apply to HCII to work with other faculty:"
+        -# Students apply through HCII only; this column never offers email
+        %ol.steps
+          %li.step
+            %span.step-num{"aria-hidden" => "true"} 1
+            .step-body
+              %h3.step-title Apply to the HCII Ph.D. program
+              %p.step-detail The HCII site lists deadlines and requirements.
+              .step-action
+                %a.btn.btn-primary{href: SiteContent::HCII_ADMISSIONS_URL, target: "_blank", rel: "noopener",
+                  "aria-label" => "Apply via HCII (opens HCII site in a new tab)"}
+                  Apply via HCII
+                  = icon("arrow-up-right")
+          %li.step
+            %span.step-num{"aria-hidden" => "true"} 2
+            .step-body
+              %h3.step-title= open ? "List me as a faculty member you’d like to work with" : "List the HCII faculty you’d like to work with"
+              %p.step-detail Do this in the faculty section of your application.
+          %li.step
+            %span.step-num{"aria-hidden" => "true"} 3
+            .step-body
+              %h3.step-title Watch my advice for applicants
+              %p.step-detail A short video on YouTube about applying and writing your statement.
+              .step-action
+                %a.link-strong.link-row{href: SiteContent::ADVICE_VIDEO_URL, target: "_blank", rel: "noopener",
+                  "aria-label" => "Watch on YouTube (opens in a new tab)"}
+                  Watch on YouTube ↗
+      .collab
+        %h3.collab-title Collaborators, visitors and press
+        %p.collab-text Email me about collaborations, research questions, visits or press.
+        .email-row
+          %a.email-address{href: "mailto:#{SiteContent::EMAIL}"}= SiteContent::EMAIL
+          %button.btn.copy-btn{type: "button", data: { copy: SiteContent::EMAIL }, "aria-label" => "Copy email address"}
+            %span.copy-label Copy
+          %span.sr-only{role: "status", "aria-live" => "polite", data: { copy_status: true }}

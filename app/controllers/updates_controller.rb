@@ -1,4 +1,5 @@
 class UpdatesController < ApplicationController
+  layout "admin"
   before_action :set_update, only: [:edit, :update, :destroy]
   before_action :authenticate, :except => [:index]
 

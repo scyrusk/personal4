@@ -124,7 +124,6 @@
     });
   }
 
-  document.addEventListener('turbolinks:load', init);
   if (document.readyState !== 'loading') {
     init();
   } else {

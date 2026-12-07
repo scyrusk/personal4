@@ -1,39 +1,44 @@
--# SF-04: branded recovery page for missing paper resources — alternates + a way back
+-# A missing paper file or an unknown paper id lands here (not a bare 404):
+-# every other copy of the paper we know about, and a way back
 - @page_title = "Paper unavailable · Sauvik Das"
-.recovery-page
-  .recovery-card
-    %span.recovery-eyebrow
-      %span.top-utility-dot{"aria-hidden" => "true"} ●
-      Link health · Recovery
+- email = SiteContent::EMAIL
+.page-simple
+  .container
     - if @paper
-      %h1.recovery-title This paper's file isn't available right now
-      %p.recovery-body
-        The hosted copy of
+      - abbr = @paper.venue_parts.first
+      %h1 This paper’s PDF isn’t available right now
+      %p.lead
+        You can read
         %strong= @paper.title
-        - if @paper.venue.present?
-          = "(#{@paper.venue} · #{@paper.year})"
-        couldn't be found. Every alternate source we know about is below — same paper, no dead end.
+        = "(#{[abbr, @paper.year].compact.join(' ')})"
+        from one of these sources instead.
       .recovery-actions
-        %a.btn-sd.btn-sd-primary{href: "https://scholar.google.com/scholar?q=#{ERB::Util.url_encode("\"#{@paper.title}\"")}", target: "_blank", rel: "noopener noreferrer"}
-          Find on Google Scholar ↗
-        - if @paper.html_paper_url.present?
-          %a.btn-sd.btn-sd-secondary{href: @paper.html_paper_url, target: "_blank", rel: "noopener noreferrer"}
-            Publisher page ↗
-        - if @paper.respond_to?(:doi) && @paper.doi.present?
-          %a.btn-sd.btn-sd-secondary{href: "https://doi.org/#{@paper.doi}", target: "_blank", rel: "noopener noreferrer"}
-            DOI ↗
-        %a.btn-sd.btn-sd-secondary{href: "mailto:sauvik@cmu.edu?subject=#{ERB::Util.url_encode("Paper copy request: #{@paper.title}")}"}
-          Email me for a copy
+        - if @paper.arxiv_url.present?
+          %a.btn.btn-primary{href: @paper.arxiv_url, target: "_blank", rel: "noopener", "aria-label" => "Read on arXiv (opens in a new tab)"}
+            Read on arXiv
+            = icon("arrow-up-right")
+        - if @paper.doi.present?
+          %a.btn{href: "https://doi.org/#{@paper.doi}", target: "_blank", rel: "noopener", "aria-label" => "Publisher page (opens in a new tab)"}
+            Publisher page
+            = icon("arrow-up-right")
+        - elsif @paper.html_paper_url.present?
+          %a.btn{href: @paper.html_paper_url, target: "_blank", rel: "noopener", "aria-label" => "Publisher page (opens in a new tab)"}
+            Publisher page
+            = icon("arrow-up-right")
+        %a.btn{href: "https://scholar.google.com/scholar?q=#{ERB::Util.url_encode("\"#{@paper.title}\"")}", target: "_blank", rel: "noopener", "aria-label" => "Search Google Scholar (opens in a new tab)"}
+          Search Google Scholar
+          = icon("arrow-up-right")
+      %p.recovery-note
+        Still stuck?
+        %a{href: "mailto:#{email}?subject=#{ERB::Util.url_encode("Paper copy request: #{@paper.title}")}"} Email me for a copy.
+      %p.recovery-note
+        %a.link-strong{href: "/publications##{@paper.anchor}"} ← Back to this paper in Publications
     - else
-      %h1.recovery-title That paper doesn't exist
-      %p.recovery-body
-        The link you followed points at a paper we don't have. The full, searchable list of
-        publications is one click away — or email me and I'll send you what you were after.
+      %h1 That paper isn’t on this site
+      %p.lead
+        The link may be out of date. Every paper is in Publications.
       .recovery-actions
-        %a.btn-sd.btn-sd-secondary{href: "mailto:sauvik@cmu.edu?subject=Paper%20copy%20request"}
-          Email me for a copy
-    %p.recovery-report
-      Report a broken link:
-      %a{href: "mailto:sauvik@cmu.edu?subject=Broken%20link%20report"} sauvik@cmu.edu
-    %a.recovery-back{href: "/publications", "data-turbolinks" => "false"}
-      ← Back to all publications
+        %a.btn.btn-primary{href: "/publications"} Browse publications
+      %p.recovery-note
+        Looking for something specific?
+        %a{href: "mailto:#{email}?subject=Paper%20copy%20request"} Email me.

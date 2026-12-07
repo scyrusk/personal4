@@ -1,4 +1,5 @@
 class TravelsController < ApplicationController
+  layout "admin"
   before_action :set_travel, only: [:edit, :update, :destroy]
   before_action :authenticate, :except => [:index]
 

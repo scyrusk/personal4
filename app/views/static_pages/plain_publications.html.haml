@@ -1,0 +1,7 @@
+.page-simple
+  .container
+    %h1 Publications
+    %p.lead
+      Every paper, newest first.
+      = link_to "Back to Publications", "/publications"
+    = render "static_pages/plain_list", papers: @papers, filters: @filters

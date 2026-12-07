@@ -1,0 +1,11 @@
+-# The one place the recruiting status is shown (SiteContent::RECRUITING)
+- recruiting = local_assigns.fetch(:recruiting)
+.status-callout{class: ("is-closed" unless recruiting[:open])}
+  %p.status-line
+    %span
+      = recruiting[:open] ? "Recruiting Ph.D. students for the" : "Not recruiting Ph.D. students for the"
+      %span.nowrap= "#{recruiting[:cycle]} cycle"
+  .status-meta
+    %span.status-updated= "Updated #{recruiting[:updated]}"
+    %a.link-strong.link-row{href: "/recruiting", data: { section_link: true }}
+      = recruiting[:open] ? "How to apply →" : "Applying to HCII →"
