@@ -45,12 +45,19 @@ module SiteContent
     name[/\(([^)]+)\)/, 1] || name.split.first
   end
 
-  # Selected honors: outlets that covered the lab's work (each logo links to
-  # one story) and the lab's funders. Logos are one-colour SVGs in
-  # app/assets/images/logos; `height` balances their optical size.
+  # Selected honors: outlets that covered the lab's work, newest story first
+  # (each logo links to that story; the page adds "and others"), and the
+  # lab's funders. Logos are one-colour files in app/assets/images/logos;
+  # `height` balances their optical size.
   PRESS = [
+    { name: "Bloomberg", logo: "bloomberg.svg", height: 18,
+      url: "https://www.bloomberg.com/news/articles/2026-03-05/pentagon-feud-with-anthropic-shines-light-on-mass-surveillance" },
+    { name: "Scientific American", logo: "scientific-american.svg", height: 26,
+      url: "https://www.scientificamerican.com/article/what-the-meta-and-google-verdict-means-for-social-media-design/" },
     { name: "ABC News", logo: "abc-news.svg", height: 24,
       url: "https://abcnews.go.com/Business/elon-musk-releases-code-ai-chatbot-matters/story?id=108239418" },
+    { name: "New Scientist", logo: "new-scientist.svg", height: 17,
+      url: "https://www.newscientist.com/article/2455742-audio-ais-are-trained-on-data-full-of-bias-and-offensive-language/" },
     { name: "The Atlantic", logo: "the-atlantic.svg", height: 17,
       url: "https://www.theatlantic.com/technology/archive/2018/06/did-cambridge-analytica-actually-change-facebook-users-behavior/562154/" },
     { name: "Financial Times", logo: "financial-times.svg", height: 28,
