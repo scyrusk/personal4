@@ -10,7 +10,7 @@ module SiteContent
   SECTIONS = {
     "about" => "About",
     "recruiting" => "Recruiting",
-    "students" => "Students",
+    "students" => "Advisees",
     "publications" => "Publications"
   }.freeze
   SECTION_ICONS = {
@@ -45,7 +45,25 @@ module SiteContent
     name[/\(([^)]+)\)/, 1] || name.split.first
   end
 
-  PRESS = ["The Atlantic", "The Financial Times", "Dark Reading"].freeze
+  # Selected honors: outlets that covered the lab's work (each logo links to
+  # one story) and the lab's funders. Logos are one-colour SVGs in
+  # app/assets/images/logos; `height` balances their optical size.
+  PRESS = [
+    { name: "ABC News", logo: "abc-news.svg", height: 24,
+      url: "https://abcnews.go.com/Business/elon-musk-releases-code-ai-chatbot-matters/story?id=108239418" },
+    { name: "The Atlantic", logo: "the-atlantic.svg", height: 17,
+      url: "https://www.theatlantic.com/technology/archive/2018/06/did-cambridge-analytica-actually-change-facebook-users-behavior/562154/" },
+    { name: "Financial Times", logo: "financial-times.svg", height: 28,
+      url: "https://www.ft.com/content/b1b5e5d6-0dc9-11e5-aa7b-00144feabdc0" }
+  ].freeze
+
+  FUNDERS = [
+    { name: "U.S. National Science Foundation", logo: "nsf.png", height: 40 },
+    { name: "Google", logo: "google.svg", height: 24 },
+    { name: "Meta", logo: "meta.svg", height: 20 },
+    { name: "UK AI Security Institute", logo: "uk-aisi.svg", height: 22 },
+    { name: "Oracle Research", logo: "oracle.svg", height: 14 }
+  ].freeze
 
   # Each direction names two papers by database id. `link` is the short title
   # shown on the home page; `note` replaces the award line when the paper's
@@ -57,10 +75,13 @@ module SiteContent
     { slug: "human-ai-teaming", title: "Human-AI teaming for usable security and privacy",
       summary: "AI assistants that help people judge and act on their own privacy and security risks.",
       papers: [{ id: 70, link: "Supporting Informed Self-Disclosure" }, { id: 66, link: "Imago Obscura" }] },
-    { slug: "language-model-privacy", title: "Evaluating language model privacy",
-      summary: "Measuring what language and vision-language models reveal or infer about people.",
+    { slug: "language-model-risks", title: "Evaluating language model risks",
+      summary: "Measuring what language and vision-language models reveal or infer about people, and the biases behind their decisions.",
       papers: [{ id: 71, link: "Do Vision-Language Models Respect Contextual Integrity in Location Disclosure?" },
                { id: 64, link: "Actions Speak Louder Than Words" }] },
+    { slug: "agentic-ai", title: "Evaluating and leveraging agentic AI",
+      summary: "Where AI agents fall short for the people who use them, and agent simulations that help people reason about policy.",
+      papers: [{ id: 74, link: "WhatIf" }, { id: 72, link: "Why Johnny Can’t Use Agents" }] },
     { slug: "adversarial-ml", title: "Human-centered adversarial machine learning",
       summary: "Defenses that let people resist AI systems they don’t control.",
       papers: [{ id: 27, link: "Subversive AI", note: "Workshop paper" },

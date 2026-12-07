@@ -134,6 +134,18 @@ class SectionPagesTest < ActionDispatch::IntegrationTest
     assert_select "#research-directions .direction[id^='direction-']", SiteContent::RESEARCH_DIRECTIONS.length
   end
 
+  test "selected honors names every press outlet and funder by its logo's alt text" do
+    get "/about"
+    assert_response :success
+    assert_select "#honors h2", text: "Selected honors"
+    SiteContent::PRESS.each do |outlet|
+      assert_select "#honors a[href='#{outlet[:url]}'] img.logo[alt='#{outlet[:name]}']"
+    end
+    SiteContent::FUNDERS.each do |funder|
+      assert_select "#honors img.logo[alt='#{funder[:name]}']"
+    end
+  end
+
   test "the header nav and the phone tab bar link every section" do
     get root_url
     assert_response :success

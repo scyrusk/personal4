@@ -1,7 +1,6 @@
 .section#research-directions
   .container
     %h2.section-title Research directions
-    %p.section-intro= "#{%w[Zero One Two Three Four Five Six Seven Eight Nine Ten][@directions.length] || @directions.length} threads of my lab’s work."
     .directions
       - @directions.each do |direction|
         .direction{id: "direction-#{direction[:slug]}"}
@@ -13,12 +12,28 @@
                 %li.direction-paper
                   %a{href: "/publications##{paper[:anchor]}", data: { paper_link: paper[:anchor] }}= "#{paper[:link]} →"
                   %p.direction-paper-meta= [paper[:year], paper[:note]].compact.join(" · ")
-      .direction.recognition#recognition
-        %h3.direction-title Recognition
-        - if @recognition[:awarded] > 0
-          %p.recognition-lead= "#{@recognition[:awarded]} of my papers have won awards, including:"
-          %ul.recognition-list
-            - @recognition[:rows].each do |row|
-              %li= row[:text]
-          %a.link-strong.link-row{href: "/publications?award=1", data: { award_link: true }}= "See all #{@recognition[:awarded]} award-winning papers →"
-        %p.recognition-press= "In the press: #{SiteContent::PRESS.to_sentence(last_word_connector: ', ', two_words_connector: ', ')}"
+-# Honors for the work above: its own section after the directions
+.section#honors
+  .container
+    %h2.section-title Selected honors
+    %dl.honors-list
+      - if @recognition[:awarded] > 0
+        .honors-row
+          %dt Awards
+          %dd
+            %a.link-strong.link-row{href: "/publications?award=1", data: { award_link: true }}= "#{@recognition[:awarded]} award-winning papers\u00a0→"
+            %p.honors-detail= "Including #{@recognition[:rows].to_sentence}"
+      .honors-row
+        %dt Featured in
+        %dd
+          %ul.logo-list
+            - SiteContent::PRESS.each do |outlet|
+              %li
+                %a{href: outlet[:url], rel: "noopener"}
+                  = image_tag "logos/#{outlet[:logo]}", alt: outlet[:name], height: outlet[:height], class: "logo"
+      .honors-row
+        %dt Funded by
+        %dd
+          %ul.logo-list
+            - SiteContent::FUNDERS.each do |funder|
+              %li= image_tag "logos/#{funder[:logo]}", alt: funder[:name], height: funder[:height], class: "logo"

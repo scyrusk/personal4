@@ -6,7 +6,7 @@ class StaticPagesController < ApplicationController
 
   SECTION_TITLES = {
     "recruiting" => "Prospective Ph.D. Students · Sauvik Das",
-    "students" => "Students · Sauvik Das",
+    "students" => "Advisees · Sauvik Das",
     "publications" => "Publications · Sauvik Das"
   }.freeze
 
