@@ -7,6 +7,9 @@ Rails.application.routes.draw do
   match "dktest", to: 'static_pages#dktest', via: :get
   root 'static_pages#index'
 
+  # The publications as plain links, for when the interactive list can't run
+  get "/publications/plain", to: "static_pages#plain_publications", as: :publications_plain
+
   # SF-02: crawlable, indexable section URLs (one continuous page, four entry points)
   get "/:section", to: "static_pages#index", as: :section,
       constraints: { section: /about|recruiting|students|publications/ }

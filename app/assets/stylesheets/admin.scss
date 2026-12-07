@@ -1,0 +1,9 @@
+/*
+ * admin.scss: the admin pages (paper, award, update and travel forms) use
+ * Bootstrap 3's grid and form classes. The public site doesn't load Bootstrap.
+ */
+
+@import "bootstrap-sprockets";
+@import "bootstrap";
+
+.admin-page .container-fluid { padding: 20px; }

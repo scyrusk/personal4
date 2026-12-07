@@ -1,0 +1,17 @@
+.hero
+  .container
+    .hero-text
+      .hero-identity
+        = image_tag "sauvik_bio_sphere.png", alt: "", class: "hero-avatar-sm", width: 72, height: 72
+        %p.hero-role Associate Professor · Human-Computer Interaction Institute, Carnegie Mellon
+      %h1.hero-statement I design systems that give people more agency over their personal data and experiences online.
+      %p.hero-bio
+        I direct the SPUD (Security, Privacy, Usability and Design) Lab, where we work at the intersection
+        of HCI, AI and cybersecurity. I’m also co-founder and CTO of FuguUX.
+      .hero-actions
+        %a.btn.btn-primary{href: "/publications", data: { section_link: true }}
+          Browse publications
+        = link_to asset_path("cv.pdf"), class: "btn", data: { analytics_event: "cv_download" } do
+          CV (PDF)
+      = render "static_pages/status_callout", recruiting: @recruiting
+    = image_tag "sauvik_bio_sphere.png", alt: "Sauvik Das", class: "hero-photo", width: 240, height: 240, fetchpriority: "high"

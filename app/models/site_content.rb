@@ -1,0 +1,105 @@
+# Hand-written content for the one-page site: recruiting status, research
+# directions, students and links. Papers and awards come from the database.
+module SiteContent
+  EMAIL = "sauvik@cmu.edu".freeze
+  HCII_ADMISSIONS_URL = "https://www.hcii.cmu.edu/academics/phd-hci/admissions".freeze
+  ADVICE_VIDEO_URL = "https://www.youtube.com/watch?v=JqD2arlzXVE".freeze
+
+  # Section ids are an analytics invariant (journey_tracking.js and
+  # AnalyticsEventsController::SECTIONS) and the four crawlable URLs.
+  SECTIONS = {
+    "about" => "About",
+    "recruiting" => "Recruiting",
+    "students" => "Students",
+    "publications" => "Publications"
+  }.freeze
+  SECTION_ICONS = {
+    "about" => "user",
+    "recruiting" => "graduation-cap",
+    "students" => "users",
+    "publications" => "book-open"
+  }.freeze
+
+  ELSEWHERE = {
+    "Blog" => "https://sauvik-das.medium.com/",
+    "Bluesky" => "https://bsky.app/profile/sauvik.me",
+    "LinkedIn" => "https://www.linkedin.com/in/sauvik-das-71b66a1b",
+    "Mastodon" => "https://hci.social/@sauvik"
+  }.freeze
+
+  # The one source for the recruiting status. The hero callout and the
+  # Prospective Ph.D. students section both read it.
+  RECRUITING = {
+    open: true,
+    cycle: "2026–27",
+    updated: "December 2026"
+  }.freeze
+
+  def self.recruiting
+    RECRUITING
+  end
+
+  # What a person goes by: a nickname in parentheses ("Hao-Ping (Hank) Lee"
+  # is Hank), otherwise their first name
+  def self.short_name(name)
+    name[/\(([^)]+)\)/, 1] || name.split.first
+  end
+
+  PRESS = ["The Atlantic", "The Financial Times", "Dark Reading"].freeze
+
+  # Each direction names two papers by database id. `link` is the short title
+  # shown on the home page; `note` replaces the award line when the paper's
+  # recognition needs explaining.
+  RESEARCH_DIRECTIONS = [
+    { slug: "ai-privacy", title: "AI privacy for practitioners",
+      summary: "Tools and taxonomies that help people who build AI products spot and reduce privacy risks.",
+      papers: [{ id: 69, link: "Privy" }, { id: 51, link: "Deepfakes, Phrenology, Surveillance, and More!" }] },
+    { slug: "human-ai-teaming", title: "Human-AI teaming for usable security and privacy",
+      summary: "AI assistants that help people judge and act on their own privacy and security risks.",
+      papers: [{ id: 70, link: "Supporting Informed Self-Disclosure" }, { id: 66, link: "Imago Obscura" }] },
+    { slug: "language-model-privacy", title: "Evaluating language model privacy",
+      summary: "Measuring what language and vision-language models reveal or infer about people.",
+      papers: [{ id: 71, link: "Do Vision-Language Models Respect Contextual Integrity in Location Disclosure?" },
+               { id: 64, link: "Actions Speak Louder Than Words" }] },
+    { slug: "adversarial-ml", title: "Human-centered adversarial machine learning",
+      summary: "Defenses that let people resist AI systems they don’t control.",
+      papers: [{ id: 27, link: "Subversive AI", note: "Workshop paper" },
+               { id: 49, link: "The Subversive AI Acceptance Scale (SAIA-8)" }] },
+    { slug: "collective-action", title: "Privacy collective action and governance",
+      summary: "How communities document privacy harms and act on them together.",
+      papers: [{ id: 39, link: "“A Reasonable Thing to Ask For”" },
+               { id: 42, link: "The Slow Violence of Surveillance Capitalism" }] },
+    { slug: "physical-privacy", title: "Physically-intuitive privacy and security",
+      summary: "Controls you can see and touch, like webcam covers and microphone power switches.",
+      papers: [{ id: 35, link: "Smart Webcam Cover" }, { id: 46, link: "Powering for Privacy" }] },
+    { slug: "social-cybersecurity", title: "Social cybersecurity",
+      summary: "How social influence shapes the security choices people make.",
+      papers: [{ id: 9, link: "Increasing Security Sensitivity With Social Proof",
+                 note: "Honorable mention, National Security Agency cybersecurity paper competition" },
+               { id: 36, link: "SoK: Social Cybersecurity", note: "A systematization-of-knowledge (SoK) survey" }] }
+  ].freeze
+
+  STUDENTS = [
+    { name: "Hao-Ping (Hank) Lee", site: "hankhplee.com", link: "https://hankhplee.com/", image: "people/hhpl.jpg",
+      topic: "AI privacy", role: "CMU Ph.D.", years: "2021–present" },
+    { name: "Isadora Krsek", site: "isadorakrsek.com", link: "https://www.isadorakrsek.com/", image: "people/ik.jpg",
+      topic: "NLP for privacy and security", role: "CMU Ph.D.", years: "2022–present" },
+    { name: "Kyzyl Monteiro", site: "kyzyl.me", link: "https://www.kyzyl.me/", image: "people/km.jpg",
+      topic: "Intelligent agents for security", role: "CMU Ph.D.", years: "2023–present" },
+    { name: "William Agnew", site: "their Google site", link: "https://sites.google.com/cs.washington.edu/william-agnew/home",
+      image: "people/wa.jpg", topic: "Community-centered AI", role: "CMU post-doc", years: "2023–present" },
+    { name: "Yuxuan Li", site: "yuxuanli.com", link: "https://yuxuanli.com/", image: "people/yl.jpg",
+      topic: "Social agent simulation and policy", role: "CMU Ph.D.", years: "2024–present" },
+    { name: "Bill Watson", site: "LinkedIn", link: "https://www.linkedin.com/in/nextbillyonair/", image: "people/bw.jpg",
+      topic: "Privacy-respecting agents", role: "CMU Ph.D.", years: "2026–present" }
+  ].freeze
+
+  ALUMNI = [
+    { name: "Youngwook Do", site: "youngwookdo.me", link: "http://www.youngwookdo.me/", image: "people/ywd.jpg",
+      topic: "Physically-intuitive security", years: "2018–2023", now: "now at JP Morgan Chase" },
+    { name: "Yuxi Wu", site: "yuxi-wu.github.io", link: "https://yuxi-wu.github.io/", image: "people/yw.jpg",
+      topic: "Privacy collective action", years: "2019–2024", now: "now post-doc, Northeastern" },
+    { name: "Jacob Logas", site: "logas.me", link: "https://logas.me/", image: "people/pjl.jpg",
+      topic: "Subversive AI", years: "2019–2025", now: "now Asst. Prof., Franklin & Marshall" }
+  ].freeze
+end

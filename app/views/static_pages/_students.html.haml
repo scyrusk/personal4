@@ -1,0 +1,20 @@
+%section.section.section-students#students
+  .container
+    %h2.section-title Students
+    - [["Current Ph.D. students and post-docs", SiteContent::STUDENTS], ["Alumni", SiteContent::ALUMNI]].each do |heading, people|
+      .students-group
+        %h3.subhead= heading
+        %ul.people
+          - people.each do |person|
+            %li.person
+              = image_tag person[:image], alt: "", class: "person-photo", width: 48, height: 48, loading: "lazy"
+              .person-text
+                %a.person-name{href: person[:link], target: "_blank", rel: "noopener",
+                  "aria-label" => "#{person[:name]} (opens #{person[:site]} in a new tab)"}= "#{person[:name]} ↗"
+                %span.person-topic= person[:topic]
+                %span.person-meta= person[:role] ? "#{person[:role]} · #{person[:years]}" : "#{person[:years]} · #{person[:now]}"
+                -# Their name opens their website; this opens their papers in Publications
+                - if @student_paper_counts[person[:name]].to_i > 0
+                  %a.person-papers{href: "/publications?author=#{PaperCatalog.slug(person[:name])}",
+                    data: { author_link: PaperCatalog.slug(person[:name]) }}
+                    = "Read #{SiteContent.short_name(person[:name])}’s papers\u00a0→"
