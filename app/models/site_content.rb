@@ -62,7 +62,8 @@ module SiteContent
     { name: "Google", logo: "google.svg", height: 24 },
     { name: "Meta", logo: "meta.svg", height: 20 },
     { name: "UK AI Security Institute", logo: "uk-aisi.svg", height: 22 },
-    { name: "Oracle Research", logo: "oracle.svg", height: 14 }
+    { name: "Oracle Research", logo: "oracle.svg", height: 14 },
+    { name: "Schmidt Sciences", logo: "schmidt-sciences.svg", height: 40 }
   ].freeze
 
   # Each direction names two papers by database id. `link` is the short title
